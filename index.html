@@ -20,13 +20,12 @@
 
   <main>
 
-    <!-- SCREEN 1: OPENING -->
+    <!-- SCREEN 1 -->
     <section class="screen opening" id="home">
       <div class="pixel-moon"></div>
 
       <div class="opening-content">
         <p class="eyebrow">AN UNEXPECTED TRANSMISSION...</p>
-
         <h1>HELLO,<br><span>PLAYER.</span></h1>
 
         <div class="dialogue">
@@ -45,15 +44,14 @@
       <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
     </section>
 
-
-    <!-- SCREEN 2: COUNTDOWN -->
+    <!-- SCREEN 2 -->
     <section class="screen countdown-screen" id="countdown">
       <div class="section-label">CHAPTER 01 / THE WAIT</div>
 
       <div class="countdown-layout">
+
         <div class="countdown-text">
           <p class="eyebrow">THE WORLD IS ABOUT TO CHANGE</p>
-
           <h2>ONE MORE<br><span>DAY.</span></h2>
 
           <div class="dialogue">
@@ -76,91 +74,94 @@
           </button>
         </div>
 
-        <!-- CSS-ANIMATED NIKO -->
-        
-<div class="niko-stage" id="nikoStage">
-  <div class="niko-glow"></div>
+        <!-- NIKO -->
+        <div class="niko-stage" id="nikoStage">
+          <div class="niko-glow"></div>
 
-  <div class="niko-character" id="niko">
-    <svg viewBox="0 0 240 300" role="img" aria-label="Cute Niko holding a glowing lightbulb">
-      <!-- Ears -->
-      <path d="M66 88 L35 20 L105 55 Z" fill="#24152e" stroke="#8d426d" stroke-width="4"/>
-      <path d="M145 58 L174 12 L184 91 Z" fill="#321a38" stroke="#9b4c79" stroke-width="4"/>
-      <path d="M58 70 L40 31 L91 57 Z" fill="#a94c78"/>
-      <path d="M155 58 L174 25 L174 73 Z" fill="#a94c78"/>
+          <div class="niko-character" id="niko">
+            <svg viewBox="0 0 240 300" role="img"
+              aria-label="Cute Niko holding a glowing lightbulb">
 
-      <!-- Hair -->
-      <path d="M45 100 Q38 30 110 32 Q180 22 194 95 L178 153 L48 150 Z"
-        fill="#24152f" stroke="#75416d" stroke-width="4"/>
+              <path d="M66 88 L35 20 L105 55 Z"
+                fill="#24152e" stroke="#8d426d" stroke-width="4"/>
+              <path d="M145 58 L174 12 L184 91 Z"
+                fill="#321a38" stroke="#9b4c79" stroke-width="4"/>
 
-      <!-- Hat -->
-      <path d="M43 69 Q105 3 184 56 L207 84 Q120 57 38 91 Z"
-        fill="#48213e" stroke="#bd6a88" stroke-width="4"/>
-      <path d="M28 92 Q112 62 216 83 L196 101 Q111 88 28 112 Z"
-        fill="#27182e" stroke="#a45c7b" stroke-width="3"/>
+              <path d="M58 70 L40 31 L91 57 Z" fill="#a94c78"/>
+              <path d="M155 58 L174 25 L174 73 Z" fill="#a94c78"/>
 
-      <!-- Face -->
-      <path d="M61 91 Q105 67 171 98 L163 166 Q120 207 70 163 Z"
-        fill="#e5a85c" stroke="#61324b" stroke-width="4"/>
+              <path d="M45 100 Q38 30 110 32 Q180 22 194 95 L178 153 L48 150 Z"
+                fill="#24152f" stroke="#75416d" stroke-width="4"/>
 
-      <!-- Hair fringe -->
-      <path d="M56 99 Q78 64 115 82 L130 106 L150 78 Q177 87 176 111 L157 125 L140 110 L118 126 L91 108 L70 128 Z"
-        fill="#30203d"/>
+              <path d="M43 69 Q105 3 184 56 L207 84 Q120 57 38 91 Z"
+                fill="#48213e" stroke="#bd6a88" stroke-width="4"/>
 
-      <!-- Eyes -->
-      <ellipse cx="91" cy="130" rx="12" ry="19" fill="#ffd83e"/>
-      <ellipse cx="144" cy="127" rx="12" ry="19" fill="#ffd83e"/>
-      <ellipse cx="94" cy="130" rx="4" ry="12" fill="#291a2c"/>
-      <ellipse cx="147" cy="127" rx="4" ry="12" fill="#291a2c"/>
-      <circle cx="88" cy="123" r="3" fill="white"/>
-      <circle cx="141" cy="120" r="3" fill="white"/>
+              <path d="M28 92 Q112 62 216 83 L196 101 Q111 88 28 112 Z"
+                fill="#27182e" stroke="#a45c7b" stroke-width="3"/>
 
-      <!-- Mouth -->
-      <path d="M112 153 Q120 160 128 152" fill="none" stroke="#71364b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M61 91 Q105 67 171 98 L163 166 Q120 207 70 163 Z"
+                fill="#e5a85c" stroke="#61324b" stroke-width="4"/>
 
-      <!-- Scarf -->
-      <path d="M65 170 Q115 190 169 166 L181 190 Q119 220 61 194 Z"
-        fill="#60416d" stroke="#a46a91" stroke-width="4"/>
-      <path d="M151 185 Q180 220 166 260 L137 243 L139 200 Z"
-        fill="#473052" stroke="#98638b" stroke-width="4"/>
+              <path d="M56 99 Q78 64 115 82 L130 106 L150 78 Q177 87 176 111 L157 125 L140 110 L118 126 L91 108 L70 128 Z"
+                fill="#30203d"/>
 
-      <!-- Coat -->
-      <path d="M72 193 Q116 210 166 190 L190 277 L45 277 Z"
-        fill="#302039" stroke="#865078" stroke-width="4"/>
-      <path d="M104 207 L120 267 L139 207" fill="#51304f"/>
-      <path d="M82 228 L65 268" stroke="#b16b8c" stroke-width="4"/>
+              <ellipse cx="91" cy="130" rx="12" ry="19" fill="#ffd83e"/>
+              <ellipse cx="144" cy="127" rx="12" ry="19" fill="#ffd83e"/>
+              <ellipse cx="94" cy="130" rx="4" ry="12" fill="#291a2c"/>
+              <ellipse cx="147" cy="127" rx="4" ry="12" fill="#291a2c"/>
 
-      <!-- Lightbulb -->
-      <g class="niko-bulb">
-        <circle cx="35" cy="205" r="29" fill="#ffe98a" opacity=".2"/>
-        <circle cx="35" cy="205" r="22" fill="#ffe46b" stroke="#fff1ae" stroke-width="4"/>
-        <path d="M27 215 L43 215 M29 220 L41 220" stroke="#d49c39" stroke-width="3"/>
-        <circle cx="28" cy="194" r="5" fill="white" opacity=".9"/>
-      </g>
+              <circle cx="88" cy="123" r="3" fill="white"/>
+              <circle cx="141" cy="120" r="3" fill="white"/>
 
-      <!-- Waving arm -->
-      <g class="niko-arm">
-        <path d="M158 205 Q190 183 191 157" fill="none" stroke="#302039" stroke-width="18" stroke-linecap="round"/>
-        <circle cx="191" cy="151" r="11" fill="#e5a85c"/>
-      </g>
-    </svg>
-  </div>
-</div>
+              <path d="M112 153 Q120 160 128 152"
+                fill="none" stroke="#71364b" stroke-width="3"
+                stroke-linecap="round"/>
 
+              <path d="M65 170 Q115 190 169 166 L181 190 Q119 220 61 194 Z"
+                fill="#60416d" stroke="#a46a91" stroke-width="4"/>
 
+              <path d="M151 185 Q180 220 166 260 L137 243 L139 200 Z"
+                fill="#473052" stroke="#98638b" stroke-width="4"/>
 
-    <!-- SCREEN 3: NEW YEAR REVEAL -->
+              <path d="M72 193 Q116 210 166 190 L190 277 L45 277 Z"
+                fill="#302039" stroke="#865078" stroke-width="4"/>
+
+              <path d="M104 207 L120 267 L139 207" fill="#51304f"/>
+
+              <g class="niko-bulb">
+                <circle cx="35" cy="205" r="29" fill="#ffe98a" opacity=".2"/>
+                <circle cx="35" cy="205" r="22" fill="#ffe46b" stroke="#fff1ae" stroke-width="4"/>
+                <path d="M27 215 L43 215 M29 220 L41 220"
+                  stroke="#d49c39" stroke-width="3"/>
+                <circle cx="28" cy="194" r="5" fill="white"/>
+              </g>
+
+              <g class="niko-arm">
+                <path d="M158 205 Q190 183 191 157"
+                  fill="none" stroke="#302039" stroke-width="18"
+                  stroke-linecap="round"/>
+                <circle cx="191" cy="151" r="11" fill="#e5a85c"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="character-caption">NIKO IS WAITING...</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 3 -->
     <section class="screen reveal-screen" id="reveal">
       <div class="section-label">CHAPTER 02 / A NEW BEGINNING</div>
 
       <div class="reveal-content">
         <div class="pixel-sun">✦</div>
-
         <p class="eyebrow">TRANSMISSION RECEIVED</p>
 
         <h2>HAPPY<br><span>NEW YEAR!</span></h2>
 
-        <div class="dialogue reveal-dialogue" id="revealDialogue">
+        <div class="dialogue reveal-dialogue">
           <span class="speaker">SYSTEM MESSAGE</span>
           <p id="revealMessage">
             A new year has appeared. Would you like to open the message?
@@ -183,8 +184,7 @@
       </div>
     </section>
 
-
-    <!-- SCREEN 4: LETTER -->
+    <!-- SCREEN 4 -->
     <section class="screen letter-screen" id="letter">
       <div class="section-label">CHAPTER 03 / SOMETHING LEFT BEHIND</div>
 
@@ -199,17 +199,17 @@
 
           <div class="letter-inner">
             <div class="letter-icon">✉</div>
-
             <h2>A MESSAGE<br>FOR YOU.</h2>
 
             <div class="pixel-divider"></div>
 
-            <!-- REPLACE THIS WITH YOUR OWN LETTER -->
             <p class="letter-copy" id="letterText">
               [Write your letter here. Replace this text with your own message.]
             </p>
 
-            <p class="letter-signature">— from someone who is glad to know you.</p>
+            <p class="letter-signature">
+              — from someone who is glad to know you.
+            </p>
           </div>
         </div>
 
@@ -219,14 +219,12 @@
       </div>
     </section>
 
-
-    <!-- SCREEN 5: FINAL -->
+    <!-- SCREEN 5 -->
     <section class="screen final-screen" id="final">
       <div class="section-label">FINAL CHAPTER / SAVE POINT</div>
 
       <div class="final-content">
         <div class="final-star">✦</div>
-
         <p class="eyebrow">END OF TRANSMISSION</p>
 
         <h2>AND ONE<br>LAST THING...</h2>
@@ -236,7 +234,9 @@
           <p>i am glad i met you this year.</p>
         </div>
 
-        <p class="final-note">THANK YOU FOR BEING PART OF THIS LITTLE ADVENTURE.</p>
+        <p class="final-note">
+          THANK YOU FOR BEING PART OF THIS LITTLE ADVENTURE.
+        </p>
 
         <button class="game-button secondary" data-scroll="#home">
           PLAY AGAIN ↻
