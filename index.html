@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090f20">
+  <title>One More Shot — Happy New Year</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="scanlines"></div>
+
+  <header class="hud">
+    <a href="#home" class="logo">ONE<span>SHOT</span></a>
+    <span class="hud-status">SYSTEM ONLINE <i></i></span>
+  </header>
+
+  <main>
+
+    <!-- SCREEN 1: OPENING -->
+    <section class="screen opening" id="home">
+      <div class="pixel-moon"></div>
+
+      <div class="opening-content">
+        <p class="eyebrow">AN UNEXPECTED TRANSMISSION...</p>
+
+        <h1>HELLO,<br><span>PLAYER.</span></h1>
+
+        <div class="dialogue">
+          <span class="speaker">UNKNOWN SIGNAL</span>
+          <p>Somewhere in another world, a new adventure is waiting for you.</p>
+        </div>
+
+        <button class="game-button" data-scroll="#countdown">
+          START GAME <span>▶</span>
+        </button>
+
+        <p class="small-note">A LITTLE ADVENTURE FOR SOMEONE SPECIAL.</p>
+      </div>
+
+      <div class="corner-code">FILE 001 / NEW JOURNEY</div>
+      <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+
+    <!-- SCREEN 2: COUNTDOWN -->
+    <section class="screen countdown-screen" id="countdown">
+      <div class="section-label">CHAPTER 01 / THE WAIT</div>
+
+      <div class="countdown-layout">
+        <div class="countdown-text">
+          <p class="eyebrow">THE WORLD IS ABOUT TO CHANGE</p>
+
+          <h2>ONE MORE<br><span>DAY.</span></h2>
+
+          <div class="dialogue">
+            <span class="speaker">NIKO</span>
+            <p>Is it almost time? I think something wonderful is about to happen.</p>
+          </div>
+
+          <div class="timer">
+            <div><strong id="days">00</strong><span>DAYS</span></div>
+            <b>:</b>
+            <div><strong id="hours">00</strong><span>HOURS</span></div>
+            <b>:</b>
+            <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+            <b>:</b>
+            <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+          </div>
+
+          <button class="game-button secondary" data-scroll="#reveal">
+            CONTINUE <span>↓</span>
+          </button>
+        </div>
+
+        <!-- CSS-ANIMATED NIKO -->
+        <div class="niko-stage">
+          <div class="light-glow"></div>
+
+          <div class="niko">
+            <div class="niko-ears">
+              <div class="ear left-ear"></div>
+              <div class="ear right-ear"></div>
+            </div>
+
+            <div class="niko-head">
+              <div class="hair"></div>
+              <div class="eyes">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="mouth"></div>
+            </div>
+
+            <div class="niko-scarf"></div>
+
+            <div class="niko-body">
+              <div class="arm left-arm"></div>
+              <div class="arm right-arm"></div>
+              <div class="hand"></div>
+            </div>
+
+            <div class="niko-legs">
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="bulb">
+              <div class="bulb-glass"></div>
+              <div class="bulb-base"></div>
+            </div>
+          </div>
+
+          <div class="floor-shadow"></div>
+          <p class="character-caption">NIKO · THE MESSENGER</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SCREEN 3: NEW YEAR REVEAL -->
+    <section class="screen reveal-screen" id="reveal">
+      <div class="section-label">CHAPTER 02 / A NEW BEGINNING</div>
+
+      <div class="reveal-content">
+        <div class="pixel-sun">✦</div>
+
+        <p class="eyebrow">TRANSMISSION RECEIVED</p>
+
+        <h2>HAPPY<br><span>NEW YEAR!</span></h2>
+
+        <div class="dialogue reveal-dialogue" id="revealDialogue">
+          <span class="speaker">SYSTEM MESSAGE</span>
+          <p id="revealMessage">
+            A new year has appeared. Would you like to open the message?
+          </p>
+        </div>
+
+        <button class="game-button" id="revealButton">
+          OPEN THE SIGNAL <span>✦</span>
+        </button>
+
+        <div class="fireworks" id="fireworks" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✦</span>
+          <span>✧</span><span>✦</span><span>✧</span>
+          <span>✦</span><span>✧</span>
+        </div>
+
+        <button class="text-button" data-scroll="#letter">
+          THERE'S MORE ↓
+        </button>
+      </div>
+    </section>
+
+
+    <!-- SCREEN 4: LETTER -->
+    <section class="screen letter-screen" id="letter">
+      <div class="section-label">CHAPTER 03 / SOMETHING LEFT BEHIND</div>
+
+      <div class="letter-wrapper">
+        <p class="eyebrow">ITEM DISCOVERED: 001</p>
+
+        <div class="letter-window">
+          <div class="window-top">
+            <span>UNKNOWN_FILE.txt</span>
+            <span>✧</span>
+          </div>
+
+          <div class="letter-inner">
+            <div class="letter-icon">✉</div>
+
+            <h2>A MESSAGE<br>FOR YOU.</h2>
+
+            <div class="pixel-divider"></div>
+
+            <!-- REPLACE THIS WITH YOUR OWN LETTER -->
+            <p class="letter-copy" id="letterText">
+              [Write your letter here. Replace this text with your own message.]
+            </p>
+
+            <p class="letter-signature">— from someone who is glad to know you.</p>
+          </div>
+        </div>
+
+        <button class="game-button" data-scroll="#final">
+          NEXT CHAPTER <span>→</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- SCREEN 5: FINAL -->
+    <section class="screen final-screen" id="final">
+      <div class="section-label">FINAL CHAPTER / SAVE POINT</div>
+
+      <div class="final-content">
+        <div class="final-star">✦</div>
+
+        <p class="eyebrow">END OF TRANSMISSION</p>
+
+        <h2>AND ONE<br>LAST THING...</h2>
+
+        <div class="dialogue final-dialogue">
+          <span class="speaker">PLAYER 01</span>
+          <p>i am glad i met you this year.</p>
+        </div>
+
+        <p class="final-note">THANK YOU FOR BEING PART OF THIS LITTLE ADVENTURE.</p>
+
+        <button class="game-button secondary" data-scroll="#home">
+          PLAY AGAIN ↻
+        </button>
+      </div>
+
+      <div class="end-mark">END OF FILE.</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>ONE SHOT // NEW YEAR EDITION</span>
+    <span>MADE WITH ✦</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
