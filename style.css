@@ -1,0 +1,828 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --bg: #090f20;
+  --panel: #111c34;
+  --blue: #233b65;
+  --light-blue: #a8c8ee;
+  --yellow: #ffe49a;
+  --white: #f3f0e7;
+  --muted: #8293ad;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'VT323', monospace;
+  overflow-x: hidden;
+  font-size: 21px;
+}
+
+button {
+  font: inherit;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #ffffff88 50%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #ffffff77 50%, transparent),
+    radial-gradient(1px 1px at 40% 70%, #ffffff88 50%, transparent),
+    radial-gradient(2px 2px at 65% 85%, #ffffff66 50%, transparent),
+    radial-gradient(1px 1px at 90% 65%, #ffffff88 50%, transparent);
+  background-size: 250px 250px;
+  animation: starsMove 35s linear infinite;
+}
+
+@keyframes starsMove {
+  to { background-position: 250px 250px; }
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .07;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    #000 4px
+  );
+}
+
+.hud {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(#090f20ee, transparent);
+}
+
+.logo {
+  color: var(--white);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--yellow);
+}
+
+.hud-status {
+  font-size: 17px;
+  color: var(--light-blue);
+  letter-spacing: 2px;
+}
+
+.hud-status i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8dffb2;
+  box-shadow: 0 0 10px #8dffb2;
+  margin-left: 7px;
+  animation: pulse 1.5s infinite;
+}
+
+.screen {
+  min-height: 100vh;
+  position: relative;
+  padding: 120px 9% 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #a8c8ee15;
+}
+
+.opening {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 80%, #1c3154 0%, transparent 55%);
+}
+
+.opening-content,
+.reveal-content,
+.final-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  width: 100%;
+}
+
+.eyebrow,
+.section-label,
+.corner-code,
+.scroll-hint,
+.small-note,
+.end-mark {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--yellow);
+  margin-bottom: 25px;
+}
+
+h1, h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: normal;
+  line-height: 1.65;
+  font-size: clamp(29px, 6vw, 64px);
+  letter-spacing: -3px;
+}
+
+h1 span,
+h2 span {
+  color: var(--yellow);
+  text-shadow: 0 0 25px #ffe49a44;
+}
+
+.dialogue {
+  text-align: left;
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 20px 24px;
+  background: #111c34eF;
+  border: 2px solid #526c92;
+  box-shadow: 6px 6px 0 #050914;
+  position: relative;
+}
+
+.dialogue::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 25px;
+  width: 15px;
+  height: 15px;
+  background: #111c34;
+  border-right: 2px solid #526c92;
+  border-bottom: 2px solid #526c92;
+  transform: rotate(45deg);
+}
+
+.speaker {
+  color: var(--yellow);
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  margin-bottom: 12px;
+}
+
+.dialogue p {
+  font-size: 25px;
+  line-height: 1.25;
+  color: #e5e9f2;
+}
+
+.game-button {
+  padding: 17px 25px;
+  border: 2px solid var(--yellow);
+  background: var(--yellow);
+  color: #172139;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .25s ease;
+  box-shadow: 5px 5px 0 #4c4560;
+}
+
+.game-button span {
+  margin-left: 15px;
+}
+
+.game-button:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #4c4560;
+  background: #fff1c5;
+}
+
+.game-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #4c4560;
+}
+
+.game-button.secondary {
+  background: transparent;
+  color: var(--yellow);
+}
+
+.small-note {
+  margin-top: 35px;
+  font-size: 8px;
+}
+
+.pixel-moon {
+  position: absolute;
+  top: 22%;
+  right: 15%;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 55px #ffe49a55;
+  opacity: .8;
+}
+
+.corner-code {
+  position: absolute;
+  bottom: 35px;
+  left: 6%;
+  font-size: 8px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 35px;
+  right: 6%;
+  animation: float 2s infinite;
+  font-size: 8px;
+}
+
+.section-label {
+  position: absolute;
+  top: 105px;
+  left: 9%;
+  font-size: 8px;
+}
+
+.countdown-screen {
+  background:
+    radial-gradient(ellipse at 70% 50%, #1b3151 0%, transparent 50%);
+}
+
+.countdown-layout {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.countdown-text h2 {
+  font-size: clamp(27px, 4vw, 48px);
+}
+
+.countdown-text .dialogue {
+  margin: 25px 0;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 35px 0;
+  flex-wrap: wrap;
+}
+
+.timer div {
+  min-width: 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer strong {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(17px, 2.5vw, 27px);
+  color: var(--yellow);
+}
+
+.timer span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.timer b {
+  color: var(--light-blue);
+}
+
+.niko-stage {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.light-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: #ffe49a;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .17;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.niko {
+  position: relative;
+  width: 200px;
+  height: 320px;
+  animation: nikoFloat 3s ease-in-out infinite;
+  image-rendering: pixelated;
+}
+
+.niko-ears {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.ear {
+  position: absolute;
+  top: 0;
+  width: 48px;
+  height: 85px;
+  background: #26324b;
+  border: 4px solid #0b1425;
+}
+
+.left-ear {
+  left: 20px;
+  transform: rotate(-22deg);
+  clip-path: polygon(0 100%, 12% 10%, 100% 0, 90% 100%);
+}
+
+.right-ear {
+  right: 20px;
+  transform: rotate(22deg);
+  clip-path: polygon(10% 100%, 0 0, 88% 10%, 100% 100%);
+}
+
+.niko-head {
+  position: absolute;
+  top: 48px;
+  left: 28px;
+  width: 144px;
+  height: 112px;
+  border: 5px solid #101a2c;
+  background: #b8a88d;
+  z-index: 2;
+  box-shadow: inset 0 -12px #958773;
+}
+
+.hair {
+  position: absolute;
+  inset: -5px -5px auto;
+  height: 32px;
+  background: #202b40;
+  border-bottom: 5px solid #101a2c;
+  clip-path: polygon(0 0,100% 0,100% 85%,80% 100%,60% 65%,45% 100%,25% 65%,0 100%);
+}
+
+.eyes {
+  position: absolute;
+  top: 57px;
+  left: 26px;
+  right: 26px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.eyes span {
+  width: 12px;
+  height: 16px;
+  background: #f5d76e;
+  box-shadow: 0 0 9px #ffe49a;
+  animation: blink 4s infinite;
+}
+
+.mouth {
+  position: absolute;
+  bottom: 16px;
+  left: 65px;
+  width: 10px;
+  height: 5px;
+  background: #725a50;
+}
+
+.niko-scarf {
+  position: absolute;
+  z-index: 3;
+  top: 153px;
+  left: 38px;
+  width: 125px;
+  height: 24px;
+  background: #365d89;
+  border: 4px solid #101a2c;
+}
+
+.niko-body {
+  position: absolute;
+  top: 175px;
+  left: 50px;
+  width: 100px;
+  height: 100px;
+  background: #26364f;
+  border: 5px solid #101a2c;
+}
+
+.arm {
+  position: absolute;
+  width: 25px;
+  height: 65px;
+  background: #b8a88d;
+  border: 4px solid #101a2c;
+  transform-origin: top center;
+}
+
+.left-arm {
+  top: 4px;
+  left: -24px;
+}
+
+.right-arm {
+  top: 4px;
+  right: -24px;
+  animation: wave 1s ease-in-out infinite alternate;
+}
+
+.hand {
+  position: absolute;
+  top: -47px;
+  right: -48px;
+  width: 26px;
+  height: 25px;
+  background: #b8a88d;
+  border: 4px solid #101a2c;
+  border-radius: 50%;
+  animation: wave 1s ease-in-out infinite alternate;
+  transform-origin: bottom left;
+}
+
+.niko-legs {
+  position: absolute;
+  top: 270px;
+  left: 54px;
+  display: flex;
+  gap: 20px;
+}
+
+.niko-legs span {
+  width: 28px;
+  height: 40px;
+  background: #18253a;
+  border: 4px solid #101a2c;
+}
+
+.bulb {
+  position: absolute;
+  z-index: 5;
+  top: 110px;
+  right: -20px;
+  width: 45px;
+  height: 65px;
+  animation: bulbFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px #ffe49a);
+}
+
+.bulb-glass {
+  height: 42px;
+  width: 42px;
+  background: #fff0a8;
+  border: 4px solid #a58d54;
+  border-radius: 50% 50% 40% 40%;
+  box-shadow: 0 0 30px #ffe49a;
+}
+
+.bulb-base {
+  width: 22px;
+  height: 13px;
+  margin: -1px auto;
+  background: #b7a16b;
+  border: 3px solid #766743;
+}
+
+.floor-shadow {
+  position: absolute;
+  bottom: 45px;
+  width: 180px;
+  height: 20px;
+  background: #0008;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.character-caption {
+  position: absolute;
+  bottom: 5px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.reveal-screen {
+  text-align: center;
+  background: radial-gradient(ellipse at center, #26365a 0%, transparent 65%);
+}
+
+.pixel-sun,
+.final-star {
+  color: var(--yellow);
+  font-size: 65px;
+  text-shadow: 0 0 35px #ffe49a;
+  animation: pulse 2s infinite;
+  margin-bottom: 20px;
+}
+
+.reveal-content h2 {
+  font-size: clamp(28px, 5vw, 58px);
+}
+
+.reveal-content h2 span {
+  color: #ffdf83;
+}
+
+.reveal-dialogue {
+  transition: .4s;
+}
+
+.fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.fireworks.active {
+  opacity: 1;
+}
+
+.fireworks span {
+  position: absolute;
+  color: var(--yellow);
+  font-size: 30px;
+  animation: firework 2s ease-out infinite;
+}
+
+.fireworks span:nth-child(1) { top: 15%; left: 12%; }
+.fireworks span:nth-child(2) { top: 30%; right: 15%; animation-delay: .4s; }
+.fireworks span:nth-child(3) { bottom: 20%; left: 22%; animation-delay: .8s; }
+.fireworks span:nth-child(4) { top: 10%; right: 35%; animation-delay: 1s; }
+.fireworks span:nth-child(5) { bottom: 25%; right: 12%; animation-delay: .6s; }
+.fireworks span:nth-child(6) { top: 45%; left: 5%; animation-delay: 1.2s; }
+.fireworks span:nth-child(7) { bottom: 12%; right: 35%; animation-delay: .3s; }
+.fireworks span:nth-child(8) { top: 50%; right: 8%; animation-delay: .9s; }
+
+@keyframes firework {
+  0% { transform: scale(.2) rotate(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scale(2) rotate(160deg); opacity: 0; }
+}
+
+.text-button {
+  display: block;
+  margin: 45px auto 0;
+  border: 0;
+  background: none;
+  color: var(--light-blue);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--yellow);
+}
+
+.letter-screen {
+  background: radial-gradient(ellipse at 50% 70%, #1b2b47 0%, transparent 60%);
+}
+
+.letter-wrapper {
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+}
+
+.letter-window {
+  text-align: left;
+  background: #ddd6c3;
+  color: #1d2637;
+  border: 5px solid #7387a6;
+  box-shadow: 12px 12px 0 #050914;
+  margin: 35px 0;
+}
+
+.window-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: #293b59;
+  color: var(--white);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+}
+
+.letter-inner {
+  padding: clamp(22px, 5vw, 45px);
+}
+
+.letter-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.letter-inner h2 {
+  font-size: clamp(20px, 3vw, 30px);
+  color: #24344f;
+  line-height: 1.7;
+}
+
+.pixel-divider {
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #8c9ab0 0 10px, transparent 10px 16px);
+  margin: 25px 0;
+}
+
+.letter-copy {
+  font-size: 27px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.letter-signature {
+  margin-top: 30px;
+  color: #56627a;
+  font-size: 22px;
+  text-align: right;
+}
+
+.final-screen {
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1d3152 0%, transparent 65%);
+}
+
+.final-content h2 {
+  font-size: clamp(25px, 4vw, 45px);
+}
+
+.final-dialogue {
+  border-color: var(--yellow);
+  text-align: center;
+}
+
+.final-dialogue::after {
+  border-color: var(--yellow);
+}
+
+.final-dialogue p {
+  font-size: 30px;
+  color: var(--yellow);
+}
+
+.final-note {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  line-height: 2.3;
+  margin: 35px 0;
+}
+
+.end-mark {
+  position: absolute;
+  bottom: 35px;
+  font-size: 8px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 7%;
+  color: var(--muted);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  line-height: 2;
+}
+
+@keyframes nikoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes wave {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(30deg); }
+}
+
+@keyframes bulbFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes glow {
+  from { opacity: .12; transform: scale(.9); }
+  to { opacity: .3; transform: scale(1.15); }
+}
+
+@keyframes blink {
+  0%, 45%, 48%, 100% { transform: scaleY(1); }
+  46%, 47% { transform: scaleY(.1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 760px) {
+  .screen {
+    padding: 110px 7% 75px;
+  }
+
+  .countdown-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .countdown-text .dialogue {
+    margin: 25px auto;
+    text-align: left;
+  }
+
+  .timer {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .timer div {
+    min-width: 55px;
+  }
+
+  .niko-stage {
+    min-height: 380px;
+  }
+
+  .section-label {
+    left: 7%;
+    top: 85px;
+    font-size: 7px;
+  }
+
+  .pixel-moon {
+    width: 55px;
+    height: 55px;
+    right: 8%;
+  }
+
+  .corner-code,
+  .scroll-hint {
+    font-size: 6px;
+  }
+
+  footer {
+    font-size: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
