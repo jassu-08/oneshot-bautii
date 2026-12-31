@@ -118,3 +118,37 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Transmission successful. Happy New Year!");
 
 });
+
+const niko = document.getElementById("niko");
+const nikoStage = document.getElementById("nikoStage");
+
+if (niko && nikoStage) {
+  let nikoX = 0;
+  let nikoY = 0;
+
+  let targetX = 0;
+  let targetY = 0;
+
+  function moveNiko() {
+    nikoX += (targetX - nikoX) * 0.035;
+    nikoY += (targetY - nikoY) * 0.035;
+
+    niko.style.translate = `${nikoX}px ${nikoY}px`;
+
+    requestAnimationFrame(moveNiko);
+  }
+
+  moveNiko();
+
+  nikoStage.addEventListener("pointermove", (event) => {
+    const rect = nikoStage.getBoundingClientRect();
+
+    targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 22;
+    targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 12;
+  });
+
+  nikoStage.addEventListener("pointerleave", () => {
+    targetX = 0;
+    targetY = 0;
+  });
+}
