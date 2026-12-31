@@ -1092,3 +1092,40 @@ main > section.screen {
   position: relative;
   isolation: isolate;
 }
+
+/* FIX: FORCE ALL GAME SCENES INTO A VERTICAL PAGE */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+main {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+main > section.screen {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  flex: none;
+  float: none;
+  clear: both;
+}
+
+#reveal,
+#letter,
+#final {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
