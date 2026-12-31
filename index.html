@@ -77,48 +77,76 @@
         </div>
 
         <!-- CSS-ANIMATED NIKO -->
-        <div class="niko-stage">
-          <div class="light-glow"></div>
+        
+<div class="niko-stage" id="nikoStage">
+  <div class="niko-glow"></div>
 
-          <div class="niko">
-            <div class="niko-ears">
-              <div class="ear left-ear"></div>
-              <div class="ear right-ear"></div>
-            </div>
+  <div class="niko-character" id="niko">
+    <svg viewBox="0 0 240 300" role="img" aria-label="Cute Niko holding a glowing lightbulb">
+      <!-- Ears -->
+      <path d="M66 88 L35 20 L105 55 Z" fill="#24152e" stroke="#8d426d" stroke-width="4"/>
+      <path d="M145 58 L174 12 L184 91 Z" fill="#321a38" stroke="#9b4c79" stroke-width="4"/>
+      <path d="M58 70 L40 31 L91 57 Z" fill="#a94c78"/>
+      <path d="M155 58 L174 25 L174 73 Z" fill="#a94c78"/>
 
-            <div class="niko-head">
-              <div class="hair"></div>
-              <div class="eyes">
-                <span></span>
-                <span></span>
-              </div>
-              <div class="mouth"></div>
-            </div>
+      <!-- Hair -->
+      <path d="M45 100 Q38 30 110 32 Q180 22 194 95 L178 153 L48 150 Z"
+        fill="#24152f" stroke="#75416d" stroke-width="4"/>
 
-            <div class="niko-scarf"></div>
+      <!-- Hat -->
+      <path d="M43 69 Q105 3 184 56 L207 84 Q120 57 38 91 Z"
+        fill="#48213e" stroke="#bd6a88" stroke-width="4"/>
+      <path d="M28 92 Q112 62 216 83 L196 101 Q111 88 28 112 Z"
+        fill="#27182e" stroke="#a45c7b" stroke-width="3"/>
 
-            <div class="niko-body">
-              <div class="arm left-arm"></div>
-              <div class="arm right-arm"></div>
-              <div class="hand"></div>
-            </div>
+      <!-- Face -->
+      <path d="M61 91 Q105 67 171 98 L163 166 Q120 207 70 163 Z"
+        fill="#e5a85c" stroke="#61324b" stroke-width="4"/>
 
-            <div class="niko-legs">
-              <span></span>
-              <span></span>
-            </div>
+      <!-- Hair fringe -->
+      <path d="M56 99 Q78 64 115 82 L130 106 L150 78 Q177 87 176 111 L157 125 L140 110 L118 126 L91 108 L70 128 Z"
+        fill="#30203d"/>
 
-            <div class="bulb">
-              <div class="bulb-glass"></div>
-              <div class="bulb-base"></div>
-            </div>
-          </div>
+      <!-- Eyes -->
+      <ellipse cx="91" cy="130" rx="12" ry="19" fill="#ffd83e"/>
+      <ellipse cx="144" cy="127" rx="12" ry="19" fill="#ffd83e"/>
+      <ellipse cx="94" cy="130" rx="4" ry="12" fill="#291a2c"/>
+      <ellipse cx="147" cy="127" rx="4" ry="12" fill="#291a2c"/>
+      <circle cx="88" cy="123" r="3" fill="white"/>
+      <circle cx="141" cy="120" r="3" fill="white"/>
 
-          <div class="floor-shadow"></div>
-          <p class="character-caption">NIKO · THE MESSENGER</p>
-        </div>
-      </div>
-    </section>
+      <!-- Mouth -->
+      <path d="M112 153 Q120 160 128 152" fill="none" stroke="#71364b" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Scarf -->
+      <path d="M65 170 Q115 190 169 166 L181 190 Q119 220 61 194 Z"
+        fill="#60416d" stroke="#a46a91" stroke-width="4"/>
+      <path d="M151 185 Q180 220 166 260 L137 243 L139 200 Z"
+        fill="#473052" stroke="#98638b" stroke-width="4"/>
+
+      <!-- Coat -->
+      <path d="M72 193 Q116 210 166 190 L190 277 L45 277 Z"
+        fill="#302039" stroke="#865078" stroke-width="4"/>
+      <path d="M104 207 L120 267 L139 207" fill="#51304f"/>
+      <path d="M82 228 L65 268" stroke="#b16b8c" stroke-width="4"/>
+
+      <!-- Lightbulb -->
+      <g class="niko-bulb">
+        <circle cx="35" cy="205" r="29" fill="#ffe98a" opacity=".2"/>
+        <circle cx="35" cy="205" r="22" fill="#ffe46b" stroke="#fff1ae" stroke-width="4"/>
+        <path d="M27 215 L43 215 M29 220 L41 220" stroke="#d49c39" stroke-width="3"/>
+        <circle cx="28" cy="194" r="5" fill="white" opacity=".9"/>
+      </g>
+
+      <!-- Waving arm -->
+      <g class="niko-arm">
+        <path d="M158 205 Q190 183 191 157" fill="none" stroke="#302039" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="191" cy="151" r="11" fill="#e5a85c"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
 
 
     <!-- SCREEN 3: NEW YEAR REVEAL -->
