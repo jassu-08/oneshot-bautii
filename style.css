@@ -1059,3 +1059,36 @@ html {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+
+/* ONE SHOT - FULL SCREEN SCENE FIX */
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main {
+  display: block;
+}
+
+main > section.screen {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Keep each scene independent */
+#reveal,
+#letter,
+#final,
+#home {
+  position: relative;
+  isolation: isolate;
+}
